@@ -35,6 +35,7 @@ GITHUB_RELEASES = {
         "asset": r"MeloCafe\.ipa$",
     },
 }
+GITHUB_RELEASE_API = "https://api.github.com/repos/{repo}/releases/latest"
 VERSION_FIELDS = (
     "version", "buildVersion", "date", "downloadURL", "size",
     "minOSVersion", "localizedDescription", "platform", "isBeta",
@@ -46,6 +47,11 @@ def fetch_json(url):
         "User-Agent": "Alejandro-App-Source-AutoUpdater/1.0",
         "Accept": "application/json",
     })
+    token = os.environ.get("CATALOG_GITHUB_TOKEN")
+    release_urls = {GITHUB_RELEASE_API.format(repo=v["repo"]) for v in GITHUB_RELEASES.values()}
+    if token and url in release_urls:
+        # Send credentials only to the configured release APIs, never to redirects or IPA downloads.
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=60) as response:
         return json.loads(response.read().decode("utf-8"))
 
@@ -69,7 +75,7 @@ def version_identity(v):
     return (str(v.get("version", "")), str(v.get("buildVersion", "")), str(v.get("downloadURL", "")))
 
 def github_candidate(bundle, config, temp):
-    data = fetch_json(f"https://api.github.com/repos/{config['repo']}/releases/latest")
+    data = fetch_json(GITHUB_RELEASE_API.format(repo=config["repo"]))
     pattern = re.compile(config["asset"], re.I)
     asset = next((a for a in data.get("assets", []) if pattern.fullmatch(a.get("name", ""))), None)
     if not asset:

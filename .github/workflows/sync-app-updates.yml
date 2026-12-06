@@ -48,6 +48,7 @@ jobs:
       - name: Preview upstream updates without publishing
         env:
           PUBLISH_UPDATE: 'false'
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
         run: |
           python scripts/sync_catalog.py
           git diff --exit-code -- source.json
@@ -68,6 +69,7 @@ jobs:
         id: sync
         env:
           PUBLISH_UPDATE: ${{ github.event_name == 'schedule' || inputs.publish_update }}
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/sync_catalog.py
       - name: Commit catalog updates
         if: ${{ steps.sync.outputs.changed == 'true' }}

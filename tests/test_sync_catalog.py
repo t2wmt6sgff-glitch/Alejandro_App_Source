@@ -6,6 +6,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
+from urllib.request import HTTPRedirectHandler
 
 from scripts import sync_catalog
 
@@ -29,6 +30,31 @@ def version(number):
 
 def app(bundle, *versions):
     return {"bundleIdentifier": bundle, "versions": list(versions)}
+
+
+class GitHubReleaseAuthenticationTests(unittest.TestCase):
+    def request_for(self, url, token):
+        response = io.BytesIO(b"{}")
+        with (
+            patch.dict(os.environ, {"CATALOG_GITHUB_TOKEN": token}),
+            patch.object(sync_catalog.urllib.request, "urlopen", return_value=response) as urlopen,
+        ):
+            self.assertEqual(sync_catalog.fetch_json(url), {})
+        return urlopen.call_args.args[0]
+
+    def test_only_configured_release_api_receives_the_token(self):
+        self.assertEqual(self.request_for(GEN1_API, "test-only").get_header("Authorization"), "Bearer test-only")
+        for url in (FEED, GEN1_IPA, "https://api.github.com/repos/other/project/releases/latest"):
+            with self.subTest(url=url):
+                self.assertIsNone(self.request_for(url, "test-only").get_header("Authorization"))
+
+    def test_redirect_does_not_forward_token(self):
+        request = self.request_for(GEN1_API, "test-only")
+        redirected = HTTPRedirectHandler().redirect_request(request, None, 302, "Found", {}, FEED)
+        self.assertIsNone(redirected.get_header("Authorization"))
+
+    def test_no_token_is_required_for_local_use(self):
+        self.assertIsNone(self.request_for(GEN1_API, "").get_header("Authorization"))
 
 
 class SyncCatalogTests(unittest.TestCase):
