@@ -40,3 +40,5 @@ Sustituye los valores de ejemplo por los datos reales del IPA. No uses este ejem
 ## Aplicaciones automáticas y manuales
 
 El sincronizador automático solo procesa los Bundle ID definidos en `scripts/sync_catalog.py`. Las demás fichas, incluidas las que añadas tú manualmente, no se modifican con ese sincronizador. Spotify continúa fuera de la sincronización automática.
+
+Si una app no aparece con su Bundle ID exacto o su última publicación no incluye el IPA esperado, se conserva su ficha y se deja el motivo en el resumen de Actions. Las actualizaciones verificadas de otras apps pueden publicarse en la misma ejecución. Si no se puede comprobar ninguna app, la ejecución falla sin escribir el catálogo. Las ejecuciones de prueba no escriben el catálogo.
