@@ -119,7 +119,11 @@ def main():
     for url, bundles in FEEDS:
         try:
             feed_apps = app_map(fetch_json(url))
-            for bundle in bundles:
+        except Exception as exc:
+            errors.append(f"Feed {url}: {exc}")
+            continue
+        for bundle in sorted(bundles):
+            try:
                 upstream = feed_apps.get(bundle)
                 if not upstream:
                     raise ValueError(f"El feed {url} no contiene {bundle}.")
@@ -127,8 +131,8 @@ def main():
                 if not versions:
                     raise ValueError(f"{bundle}: el feed no ofrece versiones.")
                 incoming[bundle] = [clean_version(v) for v in versions]
-        except Exception as exc:
-            errors.append(f"Feed {url}: {exc}")
+            except Exception as exc:
+                errors.append(f"{bundle}: {exc}")
 
     with tempfile.TemporaryDirectory() as folder:
         temp = Path(folder)
@@ -154,22 +158,35 @@ def main():
         else:
             results.append({"bundleIdentifier": bundle, "status": "UP TO DATE", "versions": len(existing)})
 
-    report = {"published": publish, "changed": changed, "results": results, "errors": errors}
-    rendered = json.dumps(report, ensure_ascii=False, indent=2)
-    print(rendered)
-    summary = Path(os.environ.get("GITHUB_STEP_SUMMARY", "/tmp/summary.md"))
-    summary.write_text("# Sincronización automática del catálogo\n\n\x60\x60\x60json\n" + rendered + "\n\x60\x60\x60\n", encoding="utf-8")
-    output = Path(os.environ.get("GITHUB_OUTPUT", "/tmp/github-output"))
-    with output.open("a", encoding="utf-8") as stream:
-        stream.write(f"changed={str(changed).lower()}\n")
-    if errors:
-        raise SystemExit("Hubo errores; se conservaron los datos existentes de las apps afectadas.")
     if publish and changed:
         rendered_source = json.dumps(source, ensure_ascii=False, indent=2) + "\n"
         json.loads(rendered_source)
         temporary = SOURCE.with_name(SOURCE.name + ".tmp")
         temporary.write_text(rendered_source, encoding="utf-8")
         temporary.replace(SOURCE)
+
+    report = {"published": publish, "changed": changed, "results": results, "errors": errors}
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    print(rendered)
+    summary = Path(os.environ.get("GITHUB_STEP_SUMMARY", "/tmp/summary.md"))
+    note = ""
+    if errors and results:
+        note = (
+            "Revisión parcial: las apps con incidencias conservan sus datos. "
+            "Las demás se han comprobado normalmente.\n\n"
+        )
+    elif errors:
+        note = "No se pudo comprobar ninguna app. No se modificó el catálogo.\n\n"
+    summary.write_text(
+        "# Sincronización automática del catálogo\n\n" + note
+        + "\x60\x60\x60json\n" + rendered + "\n\x60\x60\x60\n",
+        encoding="utf-8",
+    )
+    output = Path(os.environ.get("GITHUB_OUTPUT", "/tmp/github-output"))
+    with output.open("a", encoding="utf-8") as stream:
+        stream.write(f"changed={str(changed).lower()}\n")
+    if errors and not results:
+        raise SystemExit("No se pudo comprobar ninguna app; se conservó el catálogo existente.")
 
 if __name__ == "__main__":
     main()
