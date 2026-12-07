@@ -202,6 +202,17 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1142",
+          "date": "2026-12-07T07:43:47.457Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1142.ipa",
+          "size": 146180544,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1125",
           "date": "2026-12-06T17:24:14.490Z",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1125.ipa",
@@ -695,6 +706,17 @@
         "https://ifly-emu.com/screenshots/iphone/import.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0+1796546314",
+          "buildVersion": "1796546314",
+          "date": "2026-12-06",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796546314/iFly-1.0.0-1796546314.ipa",
+          "size": 111294545,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iFly 1.0.0 (build 1796546314) for iOS",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0+1796278651",
           "buildVersion": "1796278651",
