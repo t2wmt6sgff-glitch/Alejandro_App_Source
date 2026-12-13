@@ -123,6 +123,14 @@
       },
       "versions": [
         {
+          "version": "0.4.12",
+          "buildVersion": "412",
+          "date": "2026-12-13",
+          "downloadURL": "https://github.com/bryanthaboi/gen1recomp/releases/download/v0.4.12/gen1recomp%2B%2B-0.4.12-ios.ipa",
+          "size": 44826256,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.10",
           "buildVersion": "410",
           "date": "2026-12-07",
