@@ -123,6 +123,14 @@
       },
       "versions": [
         {
+          "version": "0.4.16",
+          "buildVersion": "416",
+          "date": "2026-12-16",
+          "downloadURL": "https://github.com/bryanthaboi/gen1recomp/releases/download/v0.4.16/gen1recomp%2B%2B-0.4.16-ios.ipa",
+          "size": 44829675,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.13",
           "buildVersion": "413",
           "date": "2026-12-14",
@@ -224,6 +232,17 @@
         "https://icube-emu.com/screenshots/iphone/emulation-shader.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1323",
+          "date": "2026-12-17T05:25:19.248Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1323.ipa",
+          "size": 146113335,
+          "minOSVersion": "17.0",
+          "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0",
           "buildVersion": "1287",
