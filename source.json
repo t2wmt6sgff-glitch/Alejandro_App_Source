@@ -123,6 +123,14 @@
       },
       "versions": [
         {
+          "version": "0.4.20",
+          "buildVersion": "420",
+          "date": "2026-12-21",
+          "downloadURL": "https://github.com/bryanthaboi/gen1recomp/releases/download/v0.4.20/gen1recomp%2B%2B-0.4.20-ios.ipa",
+          "size": 44833468,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.18",
           "buildVersion": "418",
           "date": "2026-12-17",
@@ -242,9 +250,20 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1560",
+          "date": "2026-12-21T23:36:48Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1560.ipa",
+          "size": 146540117,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iCube nightly #1560 · unsigned iOS build",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1551",
           "date": "2026-12-21T04:13:22Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1551.ipa",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1551/Non-Jailbroken.ipa",
           "size": 146460189,
           "minOSVersion": "17.0",
           "localizedDescription": "iCube nightly #1551 · unsigned iOS build",
@@ -930,6 +949,17 @@
           "size": 145238607,
           "minOSVersion": "17.0",
           "localizedDescription": "iCube nightly #958 · unsigned iOS build",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "buildVersion": "1551",
+          "date": "2026-12-21T04:13:22Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1551.ipa",
+          "size": 146460189,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iCube nightly #1551 · unsigned iOS build",
           "platform": "iOS",
           "isBeta": true
         },
