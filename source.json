@@ -274,9 +274,31 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1939",
+          "date": "2027-01-02T01:46:45Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1939.ipa",
+          "size": 146254551,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iCube nightly #1939 · unsigned iOS build",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "buildVersion": "1937",
+          "date": "2027-01-02T01:05:47Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1937/Non-Jailbroken.ipa",
+          "size": 146253170,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iCube nightly #1937 · unsigned iOS build",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1933",
           "date": "2027-01-01T03:01:40Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1933.ipa",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1933/Non-Jailbroken.ipa",
           "size": 146255146,
           "minOSVersion": "17.0",
           "localizedDescription": "iCube nightly #1933 · unsigned iOS build",
@@ -583,7 +605,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "1743",
-          "date": "2026-12-29T02:29:11Z",
+          "date": "2026-12-29T02:29:31Z",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1743/Non-Jailbroken.ipa",
           "size": 145956949,
           "minOSVersion": "17.0",
@@ -594,7 +616,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "1741",
-          "date": "2026-12-29T01:19:05Z",
+          "date": "2026-12-29T01:19:30Z",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1741/Non-Jailbroken.ipa",
           "size": 145958398,
           "minOSVersion": "17.0",
@@ -1347,6 +1369,17 @@
           "size": 146123784,
           "minOSVersion": "17.0",
           "localizedDescription": "iCube nightly #1343 · unsigned iOS build",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "buildVersion": "1933",
+          "date": "2027-01-01T03:01:40Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1933.ipa",
+          "size": 146255146,
+          "minOSVersion": "17.0",
+          "localizedDescription": "iCube nightly #1933 · unsigned iOS build",
           "platform": "iOS",
           "isBeta": true
         },
